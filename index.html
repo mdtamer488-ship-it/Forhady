@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   FX TRADER HACK
+  </title>
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: #000; overflow: hidden; font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Login UI */
+        #login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; align-items: center; justify-content: center; z-index: 10001;
+        }
+        .login-card {
+            background: #0a0a0a; padding: 30px; border-radius: 20px;
+            border: 2px solid #ff0000; text-align: center; width: 280px;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        .main-logo { 
+            width: 80px; height: 80px; border-radius: 50%; 
+            border: 2px solid #fff; margin-bottom: 15px; 
+            background: linear-gradient(135deg, #1a1a1a, #000);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-family: 'Rajdhani'; font-weight: bold;
+            font-size: 10px; text-align: center; padding: 5px;
+        }
+        #passInput { 
+            width: 80%; padding: 10px; background: #111; color: #fff; 
+            border: 1px solid #333; text-align: center; margin-bottom: 15px; 
+            border-radius: 5px; letter-spacing: 1px;
+        }
+        .login-btn { 
+            width: 90%; padding: 12px; background: #ff0000; color: #fff; 
+            border: none; font-weight: 900; cursor: pointer; border-radius: 5px; 
+            margin-bottom: 10px; 
+        }
+        .login-btn:hover {
+            background: #ff3333;
+        }
+        
+        /* Error Message */
+        .error-message {
+            color: #ff4444; font-size: 11px; margin-top: 8px;
+            height: 15px; opacity: 0; transition: opacity 0.3s;
+        }
+        
+        /* টেলিগ্রাম বাটন স্টাইল */
+        .telegram-btn {
+            width: 90%; padding: 12px; background: #0088cc; color: #fff; 
+            border: none; font-weight: 900; cursor: pointer; border-radius: 5px;
+            margin-top: 5px; display: flex; align-items: center; justify-content: center;
+            gap: 8px; text-decoration: none;
+        }
+        .telegram-btn:hover {
+            background: #0077b5; transform: scale(1.02);
+        }
+        .tg-icon {
+            font-size: 18px;
+        }
+
+        #game-frame { display: none; width: 100%; height: 100%; border: none; }
+
+        /* RGB Border Animated Panel */
+        #protection-box {
+            display: none; position: absolute; top: 50px; left: 20px; width: 200px;
+            background: rgba(0, 0, 0, 0.9); border-radius: 15px; z-index: 999;
+            padding: 2px; overflow: hidden; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            cursor: move; /* Dragging cursor */
+            touch-action: none; /* Critical for mobile dragging */
+        }
+
+        .inner-content {
+            background: #000; border-radius: 13px; padding: 15px; text-align: center;
+            pointer-events: none; /* Allows touch to pass to parent for dragging */
+        }
+
+        /* RGB Border Animation */
+        #protection-box::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(#ff0000, #00ff00, #0000ff, #ff00ff, #ff0000);
+            animation: rotateRGB 4s linear infinite; z-index: -1;
+        }
+
+        @keyframes rotateRGB { 100% { transform: rotate(360deg); } }
+
+        .panel-logo { 
+            width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; 
+            margin-bottom: 8px; background: linear-gradient(135deg, #1a1a1a, #000);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-family: 'Rajdhani'; font-weight: bold;
+            font-size: 6px; text-align: center; padding: 3px;
+        }
+        .h-name { font-family: 'Orbitron'; font-size: 14px; color: #fff; font-weight: 900; margin-bottom: 5px; display: block; }
+        #period-display { color: #888; font-size: 10px; display: block; margin-bottom: 10px; }
+
+        .progress-container { width: 100%; height: 4px; background: #222; border-radius: 5px; margin-bottom: 15px; }
+        .progress-bar { height: 100%; width: 0%; background: #00ff00; transition: width 0.4s linear; }
+
+        .result-box {
+            border: 2px solid #333; border-radius: 10px; padding: 10px; margin: 10px 0;
+            background: rgba(255,255,255,0.03); min-height: 50px; display: flex; align-items: center; justify-content: center;
+        }
+        .res-text { font-family: 'Orbitron'; font-size: 32px; font-weight: 900; letter-spacing: 2px; }
+        
+        .big-glow { color: #FFD700; text-shadow: 0 0 15px #FFD700; }
+        .small-glow { color: #00F2FF; text-shadow: 0 0 15px #00F2FF; }
+
+        .bottom-info { 
+            display: flex; justify-content: space-between; 
+            border-top: 1px solid #222; padding-top: 10px; margin-top: 5px; 
+        }
+        #timer { font-family: 'Orbitron'; font-size: 18px; color: #00ff00; font-weight: bold; }
+        .tag { font-size: 8px; color: #555; font-weight: bold; }
+        
+        /* প্রটেকশন বক্সে টেলিগ্রাম বাটন */
+        .panel-telegram-btn {
+            display: block; width: 100%; padding: 8px; background: #0088cc; 
+            color: #fff; border: none; font-size: 10px; font-weight: bold; 
+            cursor: pointer; border-radius: 5px; margin-top: 10px;
+            text-align: center; text-decoration: none;
+        }
+        .panel-telegram-btn:hover {
+            background: #0077b5;
+        }
+  </style>
+ </head>
+ <body>
+  <div id="login-overlay">
+   <div class="login-card">
+    <!-- DKWIN Logo as HTML -->
+    <div class="main-logo">
+     SCT FORHAD 
+     <br/>
+     COMMUNITY
+     <br/>
+    </div>
+    <h2 style="color:#fff; font-family:'Orbitron';">
+     FORHAD TRADER HACK 
+    </h2>
+    <input id="passInput" onkeypress="handleEnter(event)" placeholder="ENTER SECRET KEY" type="password"/>
+    <button class="login-btn" onclick="activate()">
+     START HACK
+    </button>
+    <!-- Error Message -->
+    <div class="error-message" id="errorMsg">
+    </div>
+    <!-- টেলিগ্রাম বাটন যোগ করা হয়েছে -->
+    <a class="telegram-btn" href="https://t.me/Jaramanager_2" target="_blank">
+     <span class="tg-icon">
+      📢
+     </span>
+     TELEGRAM CHANNEL
+    </a>
+   </div>
+  </div>
+  <iframe id="game-frame" src="https://hgnice.org/#/register?invitationCode=317821743013">
+  </iframe>
+  <div id="protection-box">
+   <div class="inner-content">
+    <!-- DKWIN Logo as HTML -->
+    <div class="panel-logo">
+     FX TRADER
+     <br/>
+     COMMUNITY
+     <br/>
+    </div>
+    <span class="h-name">
+     SCT FORHAD HACK
+    </span>
+    <span id="period-display">
+     ID: CONNECTING...
+    </span>
+    <div class="progress-container">
+     <div class="progress-bar" id="p-bar">
+     </div>
+    </div>
+    <div class="result-box" id="prediction-area">
+     <span style="color:#333; font-size:10px;">
+      ANALYZING...
+     </span>
+    </div>
+    <!-- সিগন্যাল এরিয়ার নিচে টেলিগ্রাম বাটন -->
+    <a class="panel-telegram-btn" href="https://t.me/Jaramanager_2" target="_blank">
+     📢 JOIN TELEGRAM
+    </a>
+    <div class="bottom-info">
+     <span id="timer">
+      00:30
+     </span>
+     <span class="tag">
+      FORHAD TRADER 
+     </span>
+    </div>
+   </div>
+  </div>
+  <script>
+   let currentPeriod = "";
+    
+    // সম্পূর্ণ প্রাইভেট পাসওয়ার্ড লিস্ট (কোনো লিস্ট দেখানো হবে না)
+    const validPasswords = [
+        "SCTFORHAD",
+    ];
+    
+    // শো পাসওয়ার্ড ফাংশন (শুধু ডেভেলপারের জন্য)
+    function showPasswordHint() {
+        console.log("Available Passwords (Hidden from users):", validPasswords);
+    }
+    
+    // এন্টার কী প্রেস সাপোর্ট
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            activate();
+        }
+    }
+    
+    // পাসওয়ার্ড চেক করার সময় শেক এনিমেশন
+    function shakeElement(elementId) {
+        const element = document.getElementById(elementId);
+        element.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            element.style.animation = '';
+        }, 500);
+    }
+
+    function activate() {
+        const enteredPassword = document.getElementById('passInput').value.trim();
+        const errorMsg = document.getElementById('errorMsg');
+        
+        // পাসওয়ার্ড চেক
+        if(validPasswords.includes(enteredPassword)) {
+            // সাকসেস
+            errorMsg.style.opacity = "0";
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('game-frame').style.display = 'block';
+            document.getElementById('protection-box').style.display = 'block';
+            startSystem();
+            
+            // পাসওয়ার্ড ফিল্ড ক্লিয়ার
+            document.getElementById('passInput').value = "";
+            
+        } else { 
+            // এরর মেসেজ শো
+            errorMsg.textContent = "ACCESS DENIED! INVALID KEY";
+            errorMsg.style.opacity = "1";
+            
+            // শেক এনিমেশন
+            shakeElement('passInput');
+            shakeElement('errorMsg');
+            
+            // 3 সেকেন্ড পর মেসেজ হাইড
+            setTimeout(() => {
+                errorMsg.style.opacity = "0";
+            }, 3000);
+            
+            // পাসওয়ার্ড ফিল্ড সিলেক্ট
+            document.getElementById('passInput').select();
+        }
+    }
+
+    function generatePeriod() {
+        const now = new Date();
+        const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
+        let elapsed = (ist.getHours() * 3600 + ist.getMinutes() * 60 + ist.getSeconds()) - (5 * 3600 + 30 * 60);
+        if (elapsed < 0) elapsed = 0;
+        const pNum = Math.floor(elapsed / 30) + 1;
+        const dateStr = ist.getFullYear() + String(ist.getMonth() + 1).padStart(2, '0') + String(ist.getDate()).padStart(2, '0');
+        return dateStr + "100005" + String(pNum).padStart(4, '0');
+    }
+
+    function startSystem() {
+        setInterval(() => {
+            const now = new Date();
+            const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
+            const sec = ist.getSeconds();
+            const remaining = 30 - (sec % 30);
+            
+            document.getElementById("timer").innerText = "00:" + String(remaining).padStart(2, '0');
+            document.getElementById("p-bar").style.width = ((30 - remaining) / 30 * 100) + "%";
+            
+            const newP = generatePeriod();
+            if (newP !== currentPeriod) {
+                currentPeriod = newP;
+                document.getElementById('period-display').innerText = "ID: " + currentPeriod;
+                const area = document.getElementById('prediction-area');
+                area.innerHTML = '<span style="color:#555; font-size:9px; animation: blink 0.5s infinite;">MARKET SCANNING...</span>';
+                
+                setTimeout(() => {
+                    const res = (Math.random() > 0.5) ? "BIG" : "SMALL";
+                    area.innerHTML = `<span class="res-text ${res === 'BIG' ? 'big-glow' : 'small-glow'}">${res}</span>`;
+                }, 2500);
+            }
+        }, 1000);
+    }
+
+    // --- Enhanced Dragging Logic (Smooth & Fix) ---
+    const dragItem = document.getElementById("protection-box");
+    let active = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+
+    dragItem.addEventListener("touchstart", dragStart, false);
+    document.addEventListener("touchend", dragEnd, false);
+    document.addEventListener("touchmove", drag, false);
+
+    function dragStart(e) {
+        initialX = e.touches[0].clientX - xOffset;
+        initialY = e.touches[0].clientY - yOffset;
+        if (e.target === dragItem || dragItem.contains(e.target)) {
+            active = true;
+        }
+    }
+
+    function dragEnd(e) {
+        initialX = currentX;
+        initialY = currentY;
+        active = false;
+    }
+
+    function drag(e) {
+        if (active) {
+            e.preventDefault();
+            currentX = e.touches[0].clientX - initialX;
+            currentY = e.touches[0].clientY - initialY;
+            xOffset = currentX;
+            yOffset = currentY;
+            setTranslate(currentX, currentY, dragItem);
+        }
+    }
+
+    function setTranslate(xPos, yPos, el) {
+        el.style.transform = "translate3d(" + xPos + "px, " + yPos + "px, 0)";
+    }
+    
+    // ডেভেলপারের জন্য পাসওয়ার্ড হিন্ট (কনসোলে)
+    showPasswordHint();
+  </script>
+  <style>
+   @Rhkforhad blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+  </style>
+ </body>
+</html>
